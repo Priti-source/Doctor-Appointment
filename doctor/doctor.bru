@@ -1,0 +1,27 @@
+meta {
+  name: doctor
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8000/api/v1/doctors/6989adfa94901a96f95c5de8/reviews
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ODlhNzUwNTY2OTg3YzJmYzhmZjM2YyIsInJvbGUiOiJwYXRpZW50IiwiaWF0IjoxNzcwNjM0MjI4LCJleHAiOjE3NzE5MzAyMjh9.M2Lk_TPP4RMHG1xvTCFDFkxyWusyesTMqrY1GLfS1vw
+}
+
+body:json {
+  {
+    "reviewText":"better",
+    "rating":1
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

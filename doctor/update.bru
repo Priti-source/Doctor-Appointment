@@ -1,0 +1,37 @@
+meta {
+  name: update
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:8000/api/v1/doctors/6999317fc02a9e83ba1e1e93
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OTFhYWM4YjU2YTliYzcwOTE4MDQ1MCIsInJvbGUiOiJkb2N0b3IiLCJpYXQiOjE3NzE1MDI2NzMsImV4cCI6MTc3NDA5NDY3M30.xr7EjNPHszupdC0aBJDvtIvkZ_WKPZyMSAs09eCATZA
+}
+
+body:json {
+  
+    {
+    "phone": "9876543210",
+    "ticketPrice": 1500,
+      "qualifications": [
+      {
+        "degree": "MBBS",
+        "university": "Delhi University",
+        "startingDate": "2018-01-01",
+        "endingDate": "2023-01-01"
+      }
+    ]
+  }
+  
+  
+}
+
+settings {
+  encodeUrl: true
+}

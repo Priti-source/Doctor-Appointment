@@ -1,0 +1,19 @@
+meta {
+  name: doct
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8000/api/v1/doctors/699acb5964eab0b936e97329
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OTFhYWM4YjU2YTliYzcwOTE4MDQ1MCIsInJvbGUiOiJkb2N0b3IiLCJpYXQiOjE3NzEzMzEzOTksImV4cCI6MTc3MzkyMzM5OX0.6w3_PjQcbcG3uOqE5penJUdFrXzWAJ7HCxrggm847RY
+}
+
+settings {
+  encodeUrl: true
+}
