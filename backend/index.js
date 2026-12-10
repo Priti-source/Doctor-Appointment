@@ -13,10 +13,17 @@ dotenv.config()
 
 const app=express()
 const port = process.env.PORT  || 8000
-const corsOptions={
-    origin:true,
+// const corsOptions={
+//     origin:true,
+//     credentials: true,
+// }
+const corsOptions = {
+    origin: [
+        "http://localhost:5173",
+        "https://doctor-appointment-1-zlo9.onrender.com"
+    ],
     credentials: true,
-}
+};
 app.get("/", (req,res)=>{
     res.send("Api is working");
 })
