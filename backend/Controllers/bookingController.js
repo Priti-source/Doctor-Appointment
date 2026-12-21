@@ -58,6 +58,16 @@ export const getCheckoutSession = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
+const ticketPrice = Number(doctor.ticketPrice);
+
+if (!Number.isFinite(ticketPrice) || ticketPrice <= 0) {
+  return res.status(400).json({
+    success: false,
+    message: "Doctor ticket price is missing or invalid",
+    ticketPrice: doctor.ticketPrice
+  });
+}
+
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
     const session = await stripe.checkout.sessions.create({
@@ -71,7 +81,8 @@ export const getCheckoutSession = async (req, res) => {
         {
           price_data: {
             currency: "usd",
-            unit_amount: Math.round(Number(doctor.ticketPrice) * 100),
+            //unit_amount: Math.round(Number(doctor.ticketPrice) * 100),
+            unit_amount: Math.round(ticketPrice * 100),
             product_data: {
               name: doctor.name,
               description: doctor.bio,
@@ -86,7 +97,8 @@ export const getCheckoutSession = async (req, res) => {
     const booking = new Booking({
       doctor: doctor._id,
       user: user._id,
-      ticketPrice: doctor.ticketPrice,
+      //ticketPrice: doctor.ticketPrice,
+      ticketPrice: ticketPrice,
       session: session.id
     });
 
