@@ -9,6 +9,10 @@ import doctorRoute from "./Routes/doctor.js"
 import reviewRoute from "./Routes/review.js"
 import bookingRoute from "./Routes/booking.js"
 
+import dns from "node:dns";
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 dotenv.config()
 
 const app=express()
@@ -52,7 +56,7 @@ const connectDB=async()=>{
 
     }
 }*/
-mongoose.set("strictQuery", false);
+//mongoose.set("strictQuery", false);
 
 const connectDB = async () => {
   try {
@@ -60,6 +64,7 @@ const connectDB = async () => {
     console.log("MongoDB database is connected");
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
+    console.error(error.message);
   }
 };
 
