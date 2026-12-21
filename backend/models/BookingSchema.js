@@ -12,11 +12,8 @@ const bookingSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-    //ticketPrice: { type: String, required: true },
-    ticketPrice: {
-      type: Number,
-      required: true
-    },
+    ticketPrice: { type: String, required: true },
+    
     status: {
       type: String,
       enum: ["pending", "approved", "cancelled"],
