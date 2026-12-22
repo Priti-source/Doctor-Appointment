@@ -8,7 +8,7 @@ const DoctorSchema = new mongoose.Schema({
   photo: { type: String },
   ticketPrice: {
       type: Number,
-      required: true
+     
     },
   role: {
     type: String,
